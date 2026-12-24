@@ -2,16 +2,41 @@ import argparse
 import ipaddress
 import json
 import tempfile
+from itertools import islice
 from pathlib import Path
 
 
-def describe(cidr: str) -> dict[str, str | int]:
-    network = ipaddress.ip_network(cidr, strict=False)
+Network = ipaddress.IPv4Network | ipaddress.IPv6Network
+
+
+def describe_network(network: Network) -> dict[str, str | int]:
     return {
         "network": str(network),
         "addresses": network.num_addresses,
         "first": str(network.network_address),
         "last": str(network.broadcast_address),
+    }
+
+
+def describe(cidr: str) -> dict[str, str | int]:
+    return describe_network(ipaddress.ip_network(cidr, strict=False))
+
+
+def subnet_plan(cidr: str, prefix: int, limit: int) -> dict:
+    network = ipaddress.ip_network(cidr, strict=False)
+    if not network.prefixlen <= prefix <= network.max_prefixlen:
+        raise ValueError(f"subnet prefix must be between {network.prefixlen} and {network.max_prefixlen}")
+    if not 1 <= limit <= 1024:
+        raise ValueError("subnet preview limit must be between 1 and 1024")
+    total = 1 << (prefix - network.prefixlen)
+    return {
+        **describe_network(network),
+        "subnet_prefix": prefix,
+        "subnet_total": total,
+        "subnet_preview": [
+            describe_network(subnet)
+            for subnet in islice(network.subnets(new_prefix=prefix), limit)
+        ],
     }
 
 
@@ -33,10 +58,18 @@ def write_report(destination: Path, report: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Describe IPv4 or IPv6 networks without scanning.")
     parser.add_argument("cidr")
+    parser.add_argument("--subnet-prefix", type=int, help="Plan subdivisions with this prefix length")
+    parser.add_argument("--limit", type=int, help="Number of preview rows, from 1 to 1024 (default: 16)")
     parser.add_argument("--output", help="Write the JSON report to this file (use - for stdout)")
     args = parser.parse_args()
     try:
-        result = describe(args.cidr)
+        if args.subnet_prefix is None:
+            if args.limit is not None:
+                parser.error("--limit requires --subnet-prefix")
+            result = describe(args.cidr)
+        else:
+            limit = 16 if args.limit is None else args.limit
+            result = subnet_plan(args.cidr, args.subnet_prefix, limit)
     except ValueError as exc:
         parser.error(str(exc))
 
