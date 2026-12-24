@@ -1,12 +1,14 @@
 # CLUTCH-NetMapper
 
-## English
+### English · Split a /24 into four /26s
 
-An offline tool that shows the size and address range of an IPv4 or IPv6 network. It can also preview how the network can be split into smaller subnets.
+> `192.0.2.0/24` → `.0/26`, `.64/26`, `.128/26`, `.192/26`
 
-## French
+Changing the prefix from /24 to /26 creates four blocks of 64 addresses. NetMapper calculates those ranges offline and can do the same for IPv6.
 
-Un outil hors ligne qui affiche la taille et la plage d’adresses d’un réseau IPv4 ou IPv6. Il permet aussi de prévisualiser son découpage en sous-réseaux.
+### French · Découper un /24 en quatre /26
+
+Avec deux bits de plus dans le préfixe, on obtient quatre sous-réseaux. Chacun couvre 64 adresses, par exemple de `192.0.2.0` à `192.0.2.63` pour le premier. Le calcul se fait hors ligne.
 
 ## Usage
 ```sh
