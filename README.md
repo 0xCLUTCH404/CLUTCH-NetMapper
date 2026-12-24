@@ -1,12 +1,12 @@
 # CLUTCH-NetMapper
 
-### English · Split a /24 into four /26s
+### 🇬🇧 English · Split a /24 into four /26s
 
 > `192.0.2.0/24` → `.0/26`, `.64/26`, `.128/26`, `.192/26`
 
 Changing the prefix from /24 to /26 creates four blocks of 64 addresses. NetMapper calculates those ranges offline and can do the same for IPv6.
 
-### French · Découper un /24 en quatre /26
+### 🇫🇷 French · Découper un /24 en quatre /26
 
 Avec deux bits de plus dans le préfixe, on obtient quatre sous-réseaux. Chacun couvre 64 adresses, par exemple de `192.0.2.0` à `192.0.2.63` pour le premier. Le calcul se fait hors ligne.
 
