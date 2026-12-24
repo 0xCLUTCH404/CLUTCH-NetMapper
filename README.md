@@ -4,7 +4,7 @@
 
 An offline tool that shows the size and address range of an IPv4 or IPv6 network. It can also preview how the network can be split into smaller subnets.
 
-## Français
+## French
 
 Un outil hors ligne qui affiche la taille et la plage d’adresses d’un réseau IPv4 ou IPv6. Il permet aussi de prévisualiser son découpage en sous-réseaux.
 
