@@ -33,14 +33,16 @@ def subnet_plan(cidr: str, prefix: int, limit: int, offset: int | None = None) -
         raise ValueError(f"subnet offset must be between 0 and {total - 1}")
     base = int(network.network_address)
     size = 1 << (network.max_prefixlen - prefix)
+    stop = min(start + limit, total)
     return {
         **describe_network(network),
         "subnet_prefix": prefix,
         "subnet_total": total,
+        "subnet_next_offset": stop if stop < total else None,
         **({"subnet_offset": start} if offset is not None else {}),
         "subnet_preview": [
             describe_network(type(network)((base + index * size, prefix)))
-            for index in range(start, min(start + limit, total))
+            for index in range(start, stop)
         ],
     }
 

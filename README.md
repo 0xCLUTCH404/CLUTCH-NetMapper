@@ -24,7 +24,9 @@ validation and a successful temporary write. Invalid input exits with status
 
 Subnet planning shows the total number of equal-sized subdivisions and
 previews the first 16 in address order. Set the preview size with the limit
-option (1 to 1024). Use `--offset` to jump directly to a zero-based subnet index. The calculation runs offline and previews even very
+option (1 to 1024). Use `--offset` to jump directly to a zero-based subnet index.
+The report's `subnet_next_offset` gives the next index to pass to `--offset`, or
+`null` when the preview reaches the end. The calculation runs offline and previews even very
 large IPv6 plans without enumerating the full range.
 
 — **CLUTCH0x**
