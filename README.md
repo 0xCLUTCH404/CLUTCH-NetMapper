@@ -24,7 +24,13 @@ validation and a successful temporary write. Invalid input exits with status
 
 Subnet planning shows the total number of equal-sized subdivisions and
 previews the first 16 in address order. Set the preview size with the limit
-option (1 to 1024). The calculation runs offline and previews even very
+option (1 to 1024). Use `--offset` to jump directly to a zero-based subnet index. The calculation runs offline and previews even very
 large IPv6 plans without enumerating the full range.
 
 — **CLUTCH0x**
+
+## Documentation and contributing
+
+- [Architecture](ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
+- [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+- [CI runs](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/actions)
