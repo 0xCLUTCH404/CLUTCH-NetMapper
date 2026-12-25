@@ -62,6 +62,16 @@ def write_report(destination: Path, report: str) -> None:
             temporary_path.unlink(missing_ok=True)
 
 
+def decimal_integers(value: object) -> object:
+    if type(value) is int:
+        return str(value)
+    if isinstance(value, dict):
+        return {key: decimal_integers(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [decimal_integers(item) for item in value]
+    return value
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Describe IPv4 or IPv6 networks without scanning.")
     parser.add_argument("cidr")
@@ -69,6 +79,8 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="Number of preview rows, from 1 to 1024 (default: 16)")
     parser.add_argument("--offset", type=int, help="Zero-based index of the first subnet in the preview")
     parser.add_argument("--output", help="Write the JSON report to this file (use - for stdout)")
+    parser.add_argument("--decimal-strings", action="store_true",
+                        help="Write integers as strings for consumers with limited numeric precision")
     args = parser.parse_args()
     try:
         if args.subnet_prefix is None:
@@ -83,7 +95,7 @@ def main() -> None:
     except ValueError as exc:
         parser.error(str(exc))
 
-    report = json.dumps(result, indent=2)
+    report = json.dumps(decimal_integers(result) if args.decimal_strings else result, indent=2)
     if args.output in (None, "-"):
         print(report)
         return
