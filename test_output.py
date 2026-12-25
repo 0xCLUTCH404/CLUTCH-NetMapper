@@ -40,6 +40,23 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(to_stdout.returncode, 0, to_stdout.stderr)
             self.assertEqual(json.loads(output.read_text(encoding="utf-8")), json.loads(to_stdout.stdout))
 
+    def test_decimal_strings_preserve_large_ipv6_counts_and_offsets(self) -> None:
+        args = ("::/0", "--subnet-prefix", "128", "--limit", "1",
+                "--offset", str(2**128 - 2))
+        default = self.run_cli(*args)
+        lossless = self.run_cli(*args, "--decimal-strings")
+        self.assertEqual(default.returncode, 0, default.stderr)
+        self.assertEqual(lossless.returncode, 0, lossless.stderr)
+        self.assertEqual(json.loads(default.stdout)["subnet_total"], 2**128)
+        report = json.loads(lossless.stdout)
+        self.assertEqual(report["subnet_total"], str(2**128))
+        self.assertEqual(report["subnet_next_offset"], str(2**128 - 1))
+        self.assertEqual(report["subnet_preview"][0]["addresses"], "1")
+        final = self.run_cli("::/0", "--subnet-prefix", "128", "--offset",
+                             report["subnet_next_offset"], "--decimal-strings")
+        self.assertEqual(final.returncode, 0, final.stderr)
+        self.assertIsNone(json.loads(final.stdout)["subnet_next_offset"])
+
     def test_failed_replace_preserves_destination_and_cleans_up_temporary_file(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "report.json"

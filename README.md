@@ -29,6 +29,10 @@ The report's `subnet_next_offset` gives the next index to pass to `--offset`, or
 `null` when the preview reaches the end. The calculation runs offline and previews even very
 large IPv6 plans without enumerating the full range.
 
+Use `--decimal-strings` when the receiving application cannot represent large
+JSON integers exactly. Integer fields become decimal strings and `null`
+remains `null`. The default output continues to use JSON numbers.
+
 — **CLUTCH0x**
 
 ## Documentation and contributing
