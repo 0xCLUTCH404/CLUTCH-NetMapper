@@ -30,3 +30,15 @@ class NetworkTests(unittest.TestCase):
             {"address": "2001:db8::4", "in_network": False},
             {"address": "192.0.2.1", "in_network": False},
         ])
+
+    def test_strict_cli_rejects_host_bits(self):
+        script = str(Path(__file__).with_name("main.py"))
+        for cidr, extra in (("192.0.2.17/24", []), ("2001:db8::1/126", ["--subnet-prefix", "128"])):
+            with self.subTest(cidr=cidr):
+                result = subprocess.run(
+                    [sys.executable, script, cidr, "--strict", *extra],
+                    capture_output=True, text=True, timeout=10,
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("host bits set", result.stderr)

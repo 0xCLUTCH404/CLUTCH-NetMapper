@@ -38,6 +38,8 @@ remains `null`. The default output continues to use JSON numbers.
 Repeat `--contains ADDRESS` to report whether each IP belongs to the input CIDR.
 Membership is checked against the parent network, including in subnet preview mode.
 
+Use `--strict` to reject a CIDR with nonzero host bits. The default normalizes it to the network address.
+
 ## Documentation and contributing
 
 - [Architecture](ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)

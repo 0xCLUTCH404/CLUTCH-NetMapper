@@ -17,12 +17,12 @@ def describe_network(network: Network) -> dict[str, str | int]:
     }
 
 
-def describe(cidr: str) -> dict[str, str | int]:
-    return describe_network(ipaddress.ip_network(cidr, strict=False))
+def describe(cidr: str, *, strict: bool = False) -> dict[str, str | int]:
+    return describe_network(ipaddress.ip_network(cidr, strict=strict))
 
 
-def subnet_plan(cidr: str, prefix: int, limit: int, offset: int | None = None) -> dict:
-    network = ipaddress.ip_network(cidr, strict=False)
+def subnet_plan(cidr: str, prefix: int, limit: int, offset: int | None = None, *, strict: bool = False) -> dict:
+    network = ipaddress.ip_network(cidr, strict=strict)
     if not network.prefixlen <= prefix <= network.max_prefixlen:
         raise ValueError(f"subnet prefix must be between {network.prefixlen} and {network.max_prefixlen}")
     if not 1 <= limit <= 1024:
@@ -75,6 +75,7 @@ def decimal_integers(value: object) -> object:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Describe IPv4 or IPv6 networks without scanning.")
     parser.add_argument("cidr")
+    parser.add_argument("--strict", action="store_true", help="Reject CIDRs with nonzero host bits")
     parser.add_argument("--subnet-prefix", type=int, help="Plan subdivisions with this prefix length")
     parser.add_argument("--limit", type=int, help="Number of preview rows, from 1 to 1024 (default: 16)")
     parser.add_argument("--offset", type=int, help="Zero-based index of the first subnet in the preview")
@@ -90,10 +91,10 @@ def main() -> None:
                 parser.error("--limit requires --subnet-prefix")
             if args.offset is not None:
                 parser.error("--offset requires --subnet-prefix")
-            result = describe(args.cidr)
+            result = describe(args.cidr, strict=args.strict)
         else:
             limit = 16 if args.limit is None else args.limit
-            result = subnet_plan(args.cidr, args.subnet_prefix, limit, args.offset)
+            result = subnet_plan(args.cidr, args.subnet_prefix, limit, args.offset, strict=args.strict)
     except ValueError as exc:
         parser.error(str(exc))
 
