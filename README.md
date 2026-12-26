@@ -35,6 +35,9 @@ remains `null`. The default output continues to use JSON numbers.
 
 — **CLUTCH0x**
 
+Repeat `--contains ADDRESS` to report whether each IP belongs to the input CIDR.
+Membership is checked against the parent network, including in subnet preview mode.
+
 ## Documentation and contributing
 
 - [Architecture](ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
