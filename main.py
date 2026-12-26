@@ -17,12 +17,18 @@ def describe_network(network: Network) -> dict[str, str | int]:
     }
 
 
+def parse_network(cidr: str, *, strict: bool) -> Network:
+    if "%" in cidr:
+        raise ValueError("CIDRs must not include an IPv6 scope identifier")
+    return ipaddress.ip_network(cidr, strict=strict)
+
+
 def describe(cidr: str, *, strict: bool = False) -> dict[str, str | int]:
-    return describe_network(ipaddress.ip_network(cidr, strict=strict))
+    return describe_network(parse_network(cidr, strict=strict))
 
 
 def subnet_plan(cidr: str, prefix: int, limit: int, offset: int | None = None, *, strict: bool = False) -> dict:
-    network = ipaddress.ip_network(cidr, strict=strict)
+    network = parse_network(cidr, strict=strict)
     if not network.prefixlen <= prefix <= network.max_prefixlen:
         raise ValueError(f"subnet prefix must be between {network.prefixlen} and {network.max_prefixlen}")
     if not 1 <= limit <= 1024:
