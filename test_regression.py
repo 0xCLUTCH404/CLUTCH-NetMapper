@@ -42,3 +42,14 @@ class NetworkTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 2)
                 self.assertEqual(result.stdout, "")
                 self.assertIn("host bits set", result.stderr)
+
+    def test_rejects_scoped_cidr_in_both_modes(self):
+        script = str(Path(__file__).with_name("main.py"))
+        for options in ([], ["--subnet-prefix", "128"]):
+            result = subprocess.run(
+                [sys.executable, script, "fe80::%eth0/64", *options],
+                capture_output=True, text=True, timeout=10,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertIn("scope identifier", result.stderr)
