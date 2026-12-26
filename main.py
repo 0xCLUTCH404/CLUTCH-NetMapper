@@ -78,6 +78,8 @@ def main() -> None:
     parser.add_argument("--subnet-prefix", type=int, help="Plan subdivisions with this prefix length")
     parser.add_argument("--limit", type=int, help="Number of preview rows, from 1 to 1024 (default: 16)")
     parser.add_argument("--offset", type=int, help="Zero-based index of the first subnet in the preview")
+    parser.add_argument("--contains", action="append", type=ipaddress.ip_address, metavar="ADDRESS",
+                        help="Check if an address belongs to the input network (repeatable)")
     parser.add_argument("--output", help="Write the JSON report to this file (use - for stdout)")
     parser.add_argument("--decimal-strings", action="store_true",
                         help="Write integers as strings for consumers with limited numeric precision")
@@ -95,6 +97,12 @@ def main() -> None:
     except ValueError as exc:
         parser.error(str(exc))
 
+    if args.contains:
+        network = ipaddress.ip_network(result["network"])
+        result["membership"] = [
+            {"address": str(address), "in_network": address in network}
+            for address in args.contains
+        ]
     report = json.dumps(decimal_integers(result) if args.decimal_strings else result, indent=2)
     if args.output in (None, "-"):
         print(report)

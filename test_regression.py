@@ -1,3 +1,7 @@
+import json
+import subprocess
+import sys
+from pathlib import Path
 import unittest
 from main import describe
 
@@ -11,3 +15,18 @@ class NetworkTests(unittest.TestCase):
     def test_invalid(self):
         with self.assertRaises(ValueError):
             describe("invalid")
+
+    def test_address_membership_uses_the_parent_network(self):
+        result = subprocess.run(
+            [sys.executable, str(Path(__file__).with_name("main.py")), "2001:db8::1/126",
+             "--subnet-prefix", "128", "--limit", "1", "--decimal-strings",
+             "--contains", "2001:db8::3", "--contains", "2001:db8::4",
+             "--contains", "192.0.2.1"],
+            capture_output=True, text=True, timeout=10,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["membership"], [
+            {"address": "2001:db8::3", "in_network": True},
+            {"address": "2001:db8::4", "in_network": False},
+            {"address": "192.0.2.1", "in_network": False},
+        ])
