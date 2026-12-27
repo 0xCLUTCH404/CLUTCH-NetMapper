@@ -51,3 +51,8 @@ Use `--strict` to reject a CIDR with nonzero host bits. The default normalizes i
 - [Architecture](ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
 - [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 - [CI runs](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/actions)
+
+
+## Windows Desktop Preview
+
+![CLUTCH-NetMapper Windows interface](docs/screenshots/CLUTCH-NetMapper.webp)
