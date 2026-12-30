@@ -56,5 +56,48 @@ def compare(v):
     return Report("Inventory drift",("address","change","old_name","new_name","fields_changed"),rows,{"Before":len(a),"After":len(b),"Changed":sum(n for k,n in counts.items() if k!="Unchanged")},dict(counts),["Only supplied snapshots are compared; missing from an inventory does not imply a device is offline."])
 
 
+def topology_analysis(v):
+    items=assets(v["inventory"])
+    report=topology(v)
+    adj={key:set() for key in items}
+    for a,b,_ in report.edges:
+        adj[a].add(b);adj[b].add(a)
+    disc,low,parent,children,component={}, {}, {}, Counter(), {}
+    bridges,cut=set(),set()
+    for root in sorted(adj):
+        if root in disc: continue
+        disc[root]=low[root]=len(disc)
+        component[root]=root
+        stack=[(root,iter(sorted(adj[root])))]
+        while stack:
+            node,neighbors=stack[-1]
+            other=next(neighbors,None)
+            if other is None:
+                stack.pop()
+                if node in parent:
+                    p=parent[node]
+                    low[p]=min(low[p],low[node])
+                    if low[node]>disc[p]: bridges.add(tuple(sorted((node,p))))
+                    if p in parent and low[node]>=disc[p]: cut.add(p)
+                elif children[node]>1: cut.add(node)
+            elif other not in disc:
+                parent[other]=node;children[node]+=1
+                disc[other]=low[other]=len(disc);component[other]=root
+                stack.append((other,iter(sorted(adj[other]))))
+            elif other!=parent.get(node):
+                low[node]=min(low[node],disc[other])
+    sizes=Counter(component.values())
+    bridge_counts=Counter(x for pair in bridges for x in pair)
+    rows=[]
+    for node in sorted(adj):
+        rows.append(dict(address=node,name=items[node]["name"],component=component[node],component_size=sizes[component[node]],
+            neighbors=len(adj[node]),cross_segment_neighbors=sum(items[x]["segment"]!=items[node]["segment"] for x in adj[node]),
+            articulation="Yes" if node in cut else "No",bridge_links=bridge_counts[node],isolated="Yes" if not adj[node] else "No"))
+    columns=("address","name","component","component_size","neighbors","cross_segment_neighbors","articulation","bridge_links","isolated")
+    return Report("Declared topology resilience",columns,rows,{"Components":len(sizes),"Isolated":sum(not x for x in adj.values()),"Articulation nodes":len(cut),"Bridge links":len(bridges)},
+        notes=["Undirected simple projection of declared relationships only. Articulation nodes and bridges are graph properties, not proven physical single points of failure. All declared isolated assets are included."],
+        edges=[(a,b,"graph bridge") for a,b in sorted(bridges)])
+
+
 def operations(_backend=None):
-    return [Operation("Asset inventory","Import CSV, normalize IPv4/IPv6, group logical segments and evaluate declared CIDR scope.",(Field("file","Inventory CSV","file"),Field("scope","Scope CIDRs (comma separated)",optional=True)),inventory),Operation("Topology relationships","Build an evidence-based topology from an inventory and explicit relationship CSV.",(Field("inventory","Inventory CSV","file"),Field("relations","Relationships CSV","file")),topology),Operation("Compare inventories","Identify additions, removals and changed asset attributes between snapshots.",(Field("baseline","Baseline CSV","file"),Field("current","Current CSV","file")),compare)]
+    return [Operation("Asset inventory","Import CSV, normalize IPv4/IPv6, group logical segments and evaluate declared CIDR scope.",(Field("file","Inventory CSV","file"),Field("scope","Scope CIDRs (comma separated)",optional=True)),inventory),Operation("Topology relationships","Build an evidence-based topology from an inventory and explicit relationship CSV.",(Field("inventory","Inventory CSV","file"),Field("relations","Relationships CSV","file")),topology),Operation("Compare inventories","Identify additions, removals and changed asset attributes between snapshots.",(Field("baseline","Baseline CSV","file"),Field("current","Current CSV","file")),compare), Operation("Topology resilience","Identify components, isolated assets, cross-segment relationships and graph bottlenecks.",(Field("inventory","Inventory CSV","file"),Field("relations","Relationships CSV","file")),topology_analysis)]

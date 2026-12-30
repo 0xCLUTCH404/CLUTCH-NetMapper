@@ -67,3 +67,7 @@ Use `--strict` to reject a CIDR with nonzero host bits. The default normalizes i
 ![CLUTCH-NetMapper Windows interface](docs/screenshots/CLUTCH-NetMapper.webp)
 
 *Preview with CLUTCH logo added to the original screenshot; updated runtime capture pending.*
+
+### Advanced Studio workflow
+
+Use **Topology resilience** on imported inventory and relationship CSVs. It identifies connected components, isolated assets, cross-segment neighbors, bridge links and articulation nodes using an iterative graph algorithm. These properties describe the declared topology, not actual network failover.
