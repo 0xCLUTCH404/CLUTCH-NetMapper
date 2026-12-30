@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Studio development preview
+
+- Import and normalize IPv4/IPv6 assets, group logical segments, check declared CIDR scope, visualize explicit relationships and compare inventories.
+- Added regression checks and an operator guide.
+
 ## Unreleased
 
 - Document the current architecture, contribution workflow, security boundaries and verification procedure.
