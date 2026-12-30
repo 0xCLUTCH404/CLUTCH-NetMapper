@@ -1,0 +1,4 @@
+address,name,role
+192.0.2.1,Gateway,router
+192.0.2.2,Lab service,service
+2001:db8::1,IPv6 service,service
