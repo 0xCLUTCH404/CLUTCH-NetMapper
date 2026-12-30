@@ -6,7 +6,7 @@ Import and normalize IPv4/IPv6 assets, group logical segments, check declared CI
 
 Select examples/inventory.csv with scope 192.0.2.0/24,2001:db8::/64, then use examples/relationships.csv for topology and examples/current.csv for drift.
 
-The analysis workspace runs in a worker thread. Search or sort the result table, navigate its pages, select an evidence row and review the chart/graph and explanatory notes. JSON exports use the versioned clutch-report/v1 schema; CSV exports contain result rows. Export destinations must not exist. Review outputs before sharing.
+The analysis workspace runs in a worker thread. Search or sort the result table, navigate its pages, select an evidence row and review the chart/graph and explanatory notes. JSON exports use the versioned clutch-report/v1 schema; CSV exports contain result rows. The printable HTML report includes metrics, explanatory notes, metadata and up to 2,000 available evidence rows and relationships; the limits are shown explicitly. Open the HTML locally in a browser and use Print to save PDF. The presentation contains no scripts or external resources; sensitive text remains sensitive. Export destinations must not exist. Review outputs before sharing.
 
 ## Boundaries
 

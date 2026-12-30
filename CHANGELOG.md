@@ -4,6 +4,7 @@
 
 - Import and normalize IPv4/IPv6 assets, group logical segments, check declared CIDR scope, visualize explicit relationships and compare inventories.
 - Added regression checks and an operator guide.
+- Added a self-contained printable HTML report export with explicit display limits and escaped evidence.
 
 ## Unreleased
 
