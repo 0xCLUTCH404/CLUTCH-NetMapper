@@ -1,8 +1,5 @@
 name: Published Windows preview validation
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/validate-desktop-preview.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,10 +8,10 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 8
     env:
-      RELEASE_TAG: desktop-preview-2026-12-27
+      RELEASE_TAG: desktop-preview-2026-12-30
       EXE_NAME: CLUTCH-NetMapper.exe
       EXPECTED_TITLE: CLUTCH-NetMapper
-      EXPECTED_SHA256: 5c18b1a0753fa4b7f9a881a68b57af20eaee308c551d7cd485c6d9ff5866412f
+      EXPECTED_SHA256: de25e76d2d9df000ffa764932fe5cf0095072aed5fbd8433e9c0849a3ae21614
     steps:
       - name: Download exact preview and verify checksum
         shell: pwsh
