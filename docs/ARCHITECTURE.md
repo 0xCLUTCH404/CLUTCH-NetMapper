@@ -14,10 +14,10 @@ Address boundaries include the entire range, not necessarily assignable host add
 
 Check IPv4 boundaries, a huge IPv6 range with a direct offset, invalid prefix and preservation of destination on failure.
 
-See [technical guide](docs/technical-guide.md) and [security policy](SECURITY.md).
+See [technical guide](technical-guide.md) and [security policy](../SECURITY.md).
 
 ## Studio workspace (development preview)
 
 Import and normalize IPv4/IPv6 assets, group logical segments, check declared CIDR scope, visualize explicit relationships and compare inventories.
 
-The UI in studio_ui.py consumes Operation/Field/Report contracts in studio_common.py. Module-specific analysis is in studio_core.py; desktop.py preserves the original engine and classic view. Workers return structured results, without executing shell commands.
+The UI in src/studio_ui.py consumes Operation/Field/Report contracts in studio_common.py. Module-specific analysis is in src/studio_core.py; src/desktop.py preserves the original engine and classic view. Workers return structured results, without executing shell commands.
