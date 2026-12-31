@@ -9,7 +9,7 @@ from unittest.mock import patch
 from main import write_report
 
 
-SCRIPT = Path(__file__).with_name("main.py")
+SCRIPT = (Path(__file__).resolve().parents[1] / "src" / "main.py")
 
 
 class ReportTests(unittest.TestCase):

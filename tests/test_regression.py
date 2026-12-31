@@ -18,7 +18,7 @@ class NetworkTests(unittest.TestCase):
 
     def test_address_membership_uses_the_parent_network(self):
         result = subprocess.run(
-            [sys.executable, str(Path(__file__).with_name("main.py")), "2001:db8::1/126",
+            [sys.executable, str((Path(__file__).resolve().parents[1] / "src" / "main.py")), "2001:db8::1/126",
              "--subnet-prefix", "128", "--limit", "1", "--decimal-strings",
              "--contains", "2001:db8::3", "--contains", "2001:db8::4",
              "--contains", "192.0.2.1"],
@@ -32,7 +32,7 @@ class NetworkTests(unittest.TestCase):
         ])
 
     def test_strict_cli_rejects_host_bits(self):
-        script = str(Path(__file__).with_name("main.py"))
+        script = str((Path(__file__).resolve().parents[1] / "src" / "main.py"))
         for cidr, extra in (("192.0.2.17/24", []), ("2001:db8::1/126", ["--subnet-prefix", "128"])):
             with self.subTest(cidr=cidr):
                 result = subprocess.run(
@@ -44,7 +44,7 @@ class NetworkTests(unittest.TestCase):
                 self.assertIn("host bits set", result.stderr)
 
     def test_rejects_scoped_cidr_in_both_modes(self):
-        script = str(Path(__file__).with_name("main.py"))
+        script = str((Path(__file__).resolve().parents[1] / "src" / "main.py"))
         for options in ([], ["--subnet-prefix", "128"]):
             result = subprocess.run(
                 [sys.executable, script, "fe80::%eth0/64", *options],

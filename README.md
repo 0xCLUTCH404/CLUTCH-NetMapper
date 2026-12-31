@@ -11,13 +11,13 @@
 Select examples/inventory.csv with scope 192.0.2.0/24,2001:db8::/64, then use examples/relationships.csv for topology and examples/current.csv for drift.
 
 See [Studio operator guide](docs/STUDIO.md) for workflow, limitations and verification. This is an experimental local workspace, not a production security product.
-For development, launch the current Studio workspace with `python desktop.py`. The command-line interface remains supported.
+For development, launch the current Studio workspace with `python src/desktop.py`. The command-line interface remains supported.
 
 ## Windows desktop
 
-For development from source, download and extract the repository, then double-click `Launch-Windows.cmd` (Python 3.10+ with Tk and the Windows Python launcher required), or run `python desktop.py`. The red, white and black interface uses the same CLI engine, runs analysis in a worker thread and supports copying and exporting reports. The terminal commands below remain available.
+For development from source, download and extract the repository, then double-click `scripts/Launch-Windows.cmd` (Python 3.10+ with Tk and the Windows Python launcher required), or run `python src/desktop.py`. The red, white and black interface uses the same CLI engine, runs analysis in a worker thread and supports copying and exporting reports. The terminal commands below remain available.
 
-To build locally, run `Build-Windows.cmd` (installs PyInstaller 6.14.2 and creates `dist/CLUTCH-NetMapper.exe`). The Windows Actions workflow builds and validates developer artifacts. Use the published executable above for normal installation. Review reports before sharing.
+To build locally, run `scripts/Build-Windows.cmd` (installs PyInstaller 6.14.2 and creates `dist/CLUTCH-NetMapper.exe`). The Windows Actions workflow builds and validates developer artifacts. Use the published executable above for normal installation. Review reports before sharing.
 
 ### 🇬🇧 English · Split a /24 into four /26s
 
@@ -31,9 +31,9 @@ Avec deux bits de plus dans le préfixe, on obtient quatre sous-réseaux. Chacun
 
 ## Usage
 ```sh
-python main.py 192.168.1.0/24
-python main.py 2001:db8::/64 --output report.json
-python main.py 192.0.2.0/24 --subnet-prefix 26 --limit 4
+python src/main.py 192.168.1.0/24
+python src/main.py 2001:db8::/64 --output report.json
+python src/main.py 192.0.2.0/24 --subnet-prefix 26 --limit 4
 ```
 
 Python 3.10 or later. Reports go to standard output by default. With
@@ -61,7 +61,7 @@ Use `--strict` to reject a CIDR with nonzero host bits. The default normalizes i
 
 ## Documentation and contributing
 
-- [Architecture](ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
 - [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 - [CI runs](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/actions)
 
