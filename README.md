@@ -1,8 +1,8 @@
 # CLUTCH-NetMapper
 
-## Current release — 30 December 2026 · Studio preview
+## Current release — 1 January 2027 · Studio preview
 
-**Windows x64 (desktop and laptop):** [Download CLUTCH-NetMapper.exe](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases/download/desktop-preview-2026-12-30/CLUTCH-NetMapper.exe) · [SHA256SUMS.txt](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases/download/desktop-preview-2026-12-30/SHA256SUMS.txt) · [Release details](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases/tag/desktop-preview-2026-12-30). Verify the checksum before running. The portable executable is unsigned; source files are for developers.
+**Windows x64 (desktop and laptop):** [Download CLUTCH-NetMapper.exe](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases/download/desktop-preview-2027-01-01/CLUTCH-NetMapper.exe) · [SHA256SUMS.txt](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases/download/desktop-preview-2027-01-01/SHA256SUMS.txt) · [Release details](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases/tag/desktop-preview-2027-01-01). Verify the checksum before running. The portable executable is unsigned; source files are for developers.
 
 ## CLUTCH Studio — development preview
 

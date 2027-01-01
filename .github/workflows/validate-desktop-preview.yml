@@ -8,10 +8,10 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 8
     env:
-      RELEASE_TAG: desktop-preview-2026-12-30
+      RELEASE_TAG: desktop-preview-2027-01-01
       EXE_NAME: CLUTCH-NetMapper.exe
       EXPECTED_TITLE: CLUTCH-NetMapper
-      EXPECTED_SHA256: de25e76d2d9df000ffa764932fe5cf0095072aed5fbd8433e9c0849a3ae21614
+      EXPECTED_SHA256: 8928ae23fae57d86fa8618cfe895e2cf29561dca0f0d71445abd1465ad5c4ea9
     steps:
       - name: Download exact preview and verify checksum
         shell: pwsh
