@@ -1,8 +1,8 @@
 # CLUTCH-NetMapper
 
-## Current release — 1 January 2027 · Studio preview
+## Current release — 1 January 2027 · Reference catalog preview
 
-**Windows x64 (desktop and laptop):** [Download CLUTCH-NetMapper.exe](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases/download/desktop-preview-2027-01-01/CLUTCH-NetMapper.exe) · [SHA256SUMS.txt](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases/download/desktop-preview-2027-01-01/SHA256SUMS.txt) · [Release details](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases/tag/desktop-preview-2027-01-01). Verify the checksum before running. The portable executable is unsigned; source files are for developers.
+**Windows x64 (desktop and laptop):** [Download CLUTCH-NetMapper.exe](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases/download/desktop-preview-2027-01-01-seclists/CLUTCH-NetMapper.exe) · [SHA256SUMS.txt](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases/download/desktop-preview-2027-01-01-seclists/SHA256SUMS.txt) · [Release details](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases/tag/desktop-preview-2027-01-01-seclists). Verify the checksum before running. The portable executable is unsigned; source files are for developers.
 
 ## CLUTCH Studio — development preview
 
@@ -71,5 +71,7 @@ Use `--strict` to reject a CIDR with nonzero host bits. The default normalizes i
 Use **Topology resilience** on imported inventory and relationship CSVs. It identifies connected components, isolated assets, cross-segment neighbors, bridge links and articulation nodes using an iterative graph algorithm. These properties describe the declared topology, not actual network failover.
 
 ## Local reference catalog
+
+From the Windows executable, run `.\\CLUTCH-NetMapper.exe --reference-catalog` in PowerShell to open the offline catalog. The normal launch mode is unchanged. For all available preview downloads, see the [releases page](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases).
 
 Inventory a locally installed SecLists-compatible reference library by file metadata and SHA-256, with duplicate detection and JSON comparison. See the [catalog guide](docs/SECLISTS.md). No data is bundled or transmitted.
