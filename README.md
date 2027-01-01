@@ -69,3 +69,7 @@ Use `--strict` to reject a CIDR with nonzero host bits. The default normalizes i
 ### Advanced Studio workflow
 
 Use **Topology resilience** on imported inventory and relationship CSVs. It identifies connected components, isolated assets, cross-segment neighbors, bridge links and articulation nodes using an iterative graph algorithm. These properties describe the declared topology, not actual network failover.
+
+## Local reference catalog
+
+Inventory a locally installed SecLists-compatible reference library by file metadata and SHA-256, with duplicate detection and JSON comparison. See the [catalog guide](docs/SECLISTS.md). No data is bundled or transmitted.
