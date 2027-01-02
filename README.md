@@ -1,6 +1,6 @@
 # CLUTCH-NetMapper
 
-## Current release — 1 January 2027 · Reference catalog preview
+## Windows desktop releases
 
 **Windows x64 (desktop and laptop):** [Windows releases](https://github.com/0xCLUTCH404/CLUTCH-NetMapper/releases). Choose the current published preview and download `CLUTCH-NetMapper.exe` and `SHA256SUMS.txt`. Verify the checksum before running. The portable executable is unsigned; source files are for developers.
 
