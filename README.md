@@ -70,6 +70,8 @@ Use `--strict` to reject a CIDR with nonzero host bits. The default normalizes i
 
 Use **Topology resilience** on imported inventory and relationship CSVs. It identifies connected components, isolated assets, cross-segment neighbors, bridge links and articulation nodes using an iterative graph algorithm. These properties describe the declared topology, not actual network failover.
 
+Use **Compare topologies** to compare two validated inventory/relationship snapshot pairs. Ordered links and labels are compared explicitly, with added/removed records and previous/current endpoint names. The graph highlights changed links only; missing evidence is not proof of an outage.
+
 ## Local reference catalog
 
 From the Windows executable, run `.\CLUTCH-NetMapper.exe --reference-catalog` in PowerShell to open the offline catalog. The normal launch mode is unchanged.
