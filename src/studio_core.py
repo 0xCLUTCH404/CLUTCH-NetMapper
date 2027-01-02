@@ -99,5 +99,31 @@ def topology_analysis(v):
         edges=[(a,b,"graph bridge") for a,b in sorted(bridges)])
 
 
+def compare_topologies(v):
+    """Diff validated declared relationships without network access."""
+    def snapshot(inventory,relations):
+        report=topology(dict(inventory=inventory,relations=relations))
+        return {(r["source"],r["target"],r["relationship"]):r for r in report.rows}
+    before=snapshot(v["baseline_inventory"],v["baseline_relations"])
+    after=snapshot(v["current_inventory"],v["current_relations"])
+    def order(key):
+        a,b,kind=key; x,y=ip_address(a),ip_address(b)
+        return (x.version,int(x),y.version,int(y),kind)
+    rows=[];edges=[]
+    for key in sorted(before.keys()|after.keys(),key=order):
+        a,b,kind=key; old,new=before.get(key,{}),after.get(key,{})
+        change="Added" if not old else "Removed" if not new else "Unchanged"
+        rows.append(dict(source=a,target=b,relationship=kind,change=change,
+            before_source_name=old.get("source_name",""),before_target_name=old.get("target_name",""),
+            after_source_name=new.get("source_name",""),after_target_name=new.get("target_name","")))
+        if change!="Unchanged": edges.append((a,b,f"{change}: {kind}"))
+    counts=Counter(r["change"] for r in rows)
+    columns=("source","target","relationship","change","before_source_name","before_target_name","after_source_name","after_target_name")
+    return Report("Declared topology drift",columns,rows,{"Before links":len(before),"After links":len(after),
+        "Added":counts["Added"],"Removed":counts["Removed"],"Unchanged":counts["Unchanged"]},dict(counts),
+        ["Compares ordered source, target and relationship triples from two independently validated CSV snapshots. Changes of direction or labels appear as removals and additions. Asset name changes alone do not change a relationship. Missing links are not proof of an outage. The graph shows changed links only."],edges,
+        metadata={"analysis":"declared-topology-drift/v1"})
+
+
 def operations(_backend=None):
-    return [Operation("Asset inventory","Import CSV, normalize IPv4/IPv6, group logical segments and evaluate declared CIDR scope.",(Field("file","Inventory CSV","file"),Field("scope","Scope CIDRs (comma separated)",optional=True)),inventory),Operation("Topology relationships","Build an evidence-based topology from an inventory and explicit relationship CSV.",(Field("inventory","Inventory CSV","file"),Field("relations","Relationships CSV","file")),topology),Operation("Compare inventories","Identify additions, removals and changed asset attributes between snapshots.",(Field("baseline","Baseline CSV","file"),Field("current","Current CSV","file")),compare), Operation("Topology resilience","Identify components, isolated assets, cross-segment relationships and graph bottlenecks.",(Field("inventory","Inventory CSV","file"),Field("relations","Relationships CSV","file")),topology_analysis)]
+    return [Operation("Asset inventory","Import CSV, normalize IPv4/IPv6, group logical segments and evaluate declared CIDR scope.",(Field("file","Inventory CSV","file"),Field("scope","Scope CIDRs (comma separated)",optional=True)),inventory),Operation("Topology relationships","Build an evidence-based topology from an inventory and explicit relationship CSV.",(Field("inventory","Inventory CSV","file"),Field("relations","Relationships CSV","file")),topology),Operation("Compare inventories","Identify additions, removals and changed asset attributes between snapshots.",(Field("baseline","Baseline CSV","file"),Field("current","Current CSV","file")),compare), Operation("Topology resilience","Identify components, isolated assets, cross-segment relationships and graph bottlenecks.",(Field("inventory","Inventory CSV","file"),Field("relations","Relationships CSV","file")),topology_analysis), Operation("Compare topologies","Find added and removed declared relationships between two inventory/relationship snapshots.",(Field("baseline_inventory","Baseline inventory CSV","file"),Field("baseline_relations","Baseline relationships CSV","file"),Field("current_inventory","Current inventory CSV","file"),Field("current_relations","Current relationships CSV","file")),compare_topologies)]
